@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply text-najdi-900 antialiased;
+}
+
+.font-arabic {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* subtle decorative divider used across sections */
+.ornament::before,
+.ornament::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+  opacity: 0.6;
+}
+
+.ornament::before {
+  margin-right: 10px;
+}
+
+.ornament::after {
+  margin-left: 10px;
+}
+
+/* image texture overlay helper */
+.photo-tint {
+  position: relative;
+}
+
+.photo-tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 21, 16, 0.15) 0%,
+    rgba(7, 21, 16, 0.55) 100%
+  );
+}
